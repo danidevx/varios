@@ -3,1046 +3,1480 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Altus Capital — Firmas de Inversión Inmobiliaria</title>
+  <title>Altus Capital — Inversión inmobiliaria</title>
+  <meta name="description" content="Altus Capital. Firma de inversión inmobiliaria enfocada en adquisición, gestión y comercialización de activos con criterio técnico y rentabilidad medible." />
 
-  <!-- Tailwind CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <style>
-    :root{
-      --bg:#fffdfc;
-      --glass-bg: rgba(255,255,255,0.55);
-      --accent:#ff8a3d; /* naranja pastel acento */
-      --accent-dark:#d95b10;
-      --muted:#f7f5f4;
-      --card-shadow: 14px 10px 30px rgba(0,0,0,0.06), -8px -6px 20px rgba(255,255,255,0.8);
-      --soft-shadow: 10px 8px 20px rgba(209,91,16,0.06), -6px -6px 18px rgba(255,255,255,0.9);
-      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    :root {
+      --paper: #F3F1EC;
+      --paper-2: #ECEAE5;
+      --ink: #171918;
+      --steel: #5E655F;
+      --line: #CFCBC3;
+      --line-strong: #171918;
+      --signal: #C4541C;
+      --signal-dark: #A84516;
+      --white: #FBFAF7;
+      --radius: 2px;
+      --max: 1280px;
+      --font: "Barlow", "Helvetica Neue", Arial, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
     }
 
-    /* Fondo principal para toda la página - MÁS COLOR Y VISIBILIDAD */
-    .main-bg {
-      background-image: 
-        linear-gradient(135deg, 
-          rgba(255, 253, 252, 0.75) 0%, 
-          rgba(255, 248, 240, 0.85) 50%,
-          rgba(255, 241, 230, 0.90) 100%),
-        url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
-      background-size: cover;
-      background-position: center 30%;
-      background-attachment: fixed;
-      min-height: 100vh;
-      background-blend-mode: soft-light;
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.45;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
     }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; color: inherit; }
+    p, h1, h2, h3, h4, ul { margin: 0; }
+    ul { padding: 0; list-style: none; }
 
-    /* Neoformismo / Neumorphism base for cards */
-    .neo {
-      background: linear-gradient(145deg, rgba(255,255,255,0.95), rgba(244,243,241,0.95));
-      border-radius: 18px;
-      box-shadow: var(--card-shadow);
-      backdrop-filter: blur(10px);
-    }
-
-    /* Glassmorphism */
-    .glass {
-      background: linear-gradient(180deg, rgba(255,255,255,0.75), rgba(255,255,255,0.45));
-      backdrop-filter: blur(12px) saturate(180%);
-      -webkit-backdrop-filter: blur(12px) saturate(180%);
-      border: 1px solid rgba(255,255,255,0.8);
-      border-radius: 16px;
-    }
-
-    /* Hero 3D scene */
-    .scene {
-      perspective: 1400px;
-      perspective-origin: 50% 40%;
-    }
-
-    .card-3d {
-      width: 520px;
-      max-width: 86%;
-      height: 320px;
-      border-radius: 20px;
-      transform-style: preserve-3d;
-      transition: transform 400ms cubic-bezier(.2,.9,.3,1);
-      position: relative;
+    /* Utility */
+    .wrap {
+      width: min(calc(100% - 48px), var(--max));
       margin: 0 auto;
     }
-
-    .card-layer {
-      position: absolute;
-      inset: 0;
-      border-radius: 20px;
+    .rule-top { border-top: 1px solid var(--line-strong); }
+    .rule-bottom { border-bottom: 1px solid var(--line); }
+    .mono {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .label {
+      font-family: var(--mono);
+      font-size: 11px;
+      line-height: 1.4;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--steel);
+    }
+    .section-index {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      backface-visibility: hidden;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 28px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line-strong);
     }
-
-    /* decorative layers for parallax/3d feel */
-    .card-layer.bg {
-      background: linear-gradient(135deg,var(--accent) 0%, #ffd7b8 60%);
-      transform: translateZ(-40px) scale(1.05);
-      filter: saturate(120%) brightness(110%);
+    .section-index .label { color: var(--ink); }
+    .section-index .line {
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+      align-self: center;
     }
-    .card-layer.mid {
-      background: linear-gradient(180deg, rgba(255,255,255,0.65), rgba(255,255,255,0.25));
-      transform: translateZ(20px) scale(0.99);
-      box-shadow: 0 6px 30px rgba(0,0,0,0.08);
-      border: 1px solid rgba(255,255,255,0.7);
-      padding: 28px;
-      gap: 12px;
-      flex-direction: column;
-    }
-    .card-layer.front {
-      transform: translateZ(60px) scale(0.98);
-      padding: 18px;
-    }
-
-    /* subtle floating animation */
-    @keyframes floaty {
-      0% { transform: translateY(0) rotateX(0) rotateY(0); }
-      50% { transform: translateY(-8px) rotateX(1deg) rotateY(-2deg); }
-      100% { transform: translateY(0) rotateX(0) rotateY(0); }
-    }
-    .floaty { animation: floaty 6s ease-in-out infinite; }
-
-    /* particles */
-    .particles{
-      position:absolute;
-      inset: -20% -10% auto -10%;
-      height: 140%;
-      pointer-events: none;
-      overflow: visible;
-      mix-blend-mode: multiply;
-      opacity: 0.75;
-    }
-
-    /* property card animations */
-    .prop-card {
-      transition: transform 420ms cubic-bezier(.2,.9,.3,1), box-shadow 300ms;
-    }
-    .prop-card:hover {
-      transform: translateY(-10px) scale(1.01);
-      box-shadow: 0 18px 40px rgba(0,0,0,0.12);
-    }
-
-    /* buttons */
-    .btn-primary {
-      background: linear-gradient(90deg,var(--accent) 0%, var(--accent-dark) 100%);
-      color: white;
-      box-shadow: 0 8px 30px rgba(217,91,16,0.18), inset 0 -2px 6px rgba(0,0,0,0.06);
-      border-radius: 12px;
-      padding: 0.6rem 1rem;
-      font-weight: 600;
-      transition: all 0.3s ease;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 35px rgba(217,91,16,0.25);
-    }
-
-    .whatsapp-badge {
-      background: #25D366;
-      color: white;
+    .btn {
       display: inline-flex;
-      align-items:center;
-      gap:8px;
-      padding:8px 12px;
-      border-radius:999px;
-      font-weight:700;
-      box-shadow: 0 8px 24px rgba(37,211,102,0.2);
-      transition: all 0.3s ease;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 20px;
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+      border-radius: var(--radius);
+      white-space: nowrap;
     }
+    .btn:hover { background: var(--ink); color: var(--paper); }
+    .btn-primary {
+      background: var(--signal);
+      border-color: var(--signal);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--signal-dark);
+      border-color: var(--signal-dark);
+      color: #fff;
+    }
+    .btn svg, .btn-primary svg { flex: 0 0 auto; }
 
-    .whatsapp-badge:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(37,211,102,0.3);
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(243, 241, 236, 0.94);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--line-strong);
     }
-
-    /* accessibility focus */
-    a:focus, button:focus, input:focus, textarea:focus {
-      outline: 3px solid rgba(255,138,61,0.35);
-      outline-offset: 4px;
-    }
-
-    /* responsive tweaks */
-    @media (max-width: 640px) {
-      .card-3d { height: 260px; }
-      .card-layer.mid { padding: 14px; }
-      .main-bg {
-        background-attachment: scroll;
-        background-position: center 40%;
-      }
-    }
-
-    /* subtle glass border lines for sections */
-    section.glass-section { 
-      background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.6));
-      backdrop-filter: blur(15px);
-    }
-
-    /* ensure footer is neat */
-    footer { 
-      border-top: 1px solid rgba(0,0,0,0.06);
-      background: rgba(255,255,255,0.8);
-      backdrop-filter: blur(10px);
-    }
-
-    /* Mejoras adicionales */
-    .section-spacing {
-      margin-top: 5rem;
-      margin-bottom: 5rem;
-    }
-    
-    .hero-grid {
+    .header-inner {
+      min-height: 72px;
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 3rem;
+      grid-template-columns: auto 1fr auto;
+      align-items: stretch;
+      gap: 24px;
     }
-    
-    @media (min-width: 1024px) {
-      .hero-grid {
-        grid-template-columns: 1fr 1fr;
-        align-items: center;
-      }
-    }
-    
-    .stats-container {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-    
-    @media (min-width: 640px) {
-      .stats-container {
-        flex-direction: row;
-        gap: 1.5rem;
-      }
-    }
-    
-    .services-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-    }
-    
-    @media (min-width: 768px) {
-      .services-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-    
-    .properties-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-    }
-    
-    @media (min-width: 640px) {
-      .properties-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-    
-    @media (min-width: 1024px) {
-      .properties-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-    
-    .team-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 2rem;
-    }
-    
-    @media (min-width: 768px) {
-      .team-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-    
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 2rem;
-    }
-    
-    @media (min-width: 768px) {
-      .contact-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-    
-    .property-image {
-      height: 10rem;
-      border-radius: 0.75rem;
-      margin-bottom: 0.75rem;
-      overflow: hidden;
+    .brand {
       display: flex;
       align-items: center;
-      justify-content: center;
-      position: relative;
+      gap: 14px;
+      padding: 14px 24px 14px 0;
+      border-right: 1px solid var(--line);
+      min-width: 220px;
     }
-    
-    .property-image::before {
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border: 2px solid var(--ink);
+      position: relative;
+      flex: 0 0 auto;
+    }
+    .brand-mark::before {
       content: "";
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background-size: cover;
-      background-position: center;
-      opacity: 0.85;
-      transition: opacity 0.3s ease;
+      left: 4px;
+      bottom: 4px;
+      width: 8px;
+      height: 14px;
+      background: var(--signal);
     }
-    
-    .property-image:hover::before {
-      opacity: 0.95;
+    .brand-name {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1;
+      text-transform: uppercase;
     }
-    
-    .property-image-content {
-      position: relative;
-      z-index: 2;
-      text-align: center;
+    .brand-sub {
+      display: block;
+      margin-top: 4px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--steel);
+      text-transform: uppercase;
+      font-weight: 400;
     }
-    
-    .property-details {
+    .main-nav {
       display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-    
-    .property-actions {
-      margin-top: 1rem;
-      display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: center;
+      gap: 28px;
     }
-    
-    .nav-links {
+    .main-nav a {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: #2B2E2C;
+      padding: 6px 0;
+      border-bottom: 2px solid transparent;
+      transition: border-color .18s ease, color .18s ease;
+    }
+    .main-nav a:hover {
+      color: var(--ink);
+      border-bottom-color: var(--signal);
+    }
+    .header-cta {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding-left: 24px;
+      border-left: 1px solid var(--line);
+    }
+    .header-phone {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--steel);
+      letter-spacing: 0.02em;
       display: none;
     }
-    
-    @media (min-width: 768px) {
-      .nav-links {
-        display: flex;
-        align-items: center;
-        gap: 1.5rem;
-        font-size: 0.875rem;
-        font-weight: 500;
-        color: #374151;
-      }
+    .menu-toggle {
+      display: none;
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      margin-left: auto;
+      align-self: center;
+      border-radius: var(--radius);
     }
-    
-    .mobile-cta {
+    .menu-toggle span {
       display: block;
+      width: 20px;
+      height: 2px;
+      background: var(--ink);
+      position: relative;
     }
-    
-    @media (min-width: 768px) {
-      .mobile-cta {
-        display: none;
-      }
+    .menu-toggle span::before,
+    .menu-toggle span::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 20px;
+      height: 2px;
+      background: var(--ink);
     }
+    .menu-toggle span::before { top: -6px; }
+    .menu-toggle span::after { top: 6px; }
 
-    /* Mejoras específicas para la tarjeta 3D */
-    .card-content {
-      width: 100%;
-      height: 100%;
+    /* Hero */
+    .hero {
+      border-bottom: 1px solid var(--line-strong);
+      background: var(--paper);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      min-height: calc(100vh - 73px);
+    }
+    .hero-left {
+      padding: 56px 48px 40px 0;
+      border-right: 1px solid var(--line);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 40px;
     }
-    
-    .card-header {
+    .hero-kicker {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .hero-kicker::before {
+      content: "";
+      width: 32px;
+      height: 2px;
+      background: var(--signal);
+      flex: 0 0 auto;
+    }
+    .hero-title {
+      font-size: clamp(2.8rem, 6vw, 5.4rem);
+      line-height: 0.92;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      max-width: 760px;
+      margin-bottom: 28px;
+    }
+    .hero-title .outline {
+      color: transparent;
+      -webkit-text-stroke: 1.2px var(--ink);
+      text-stroke: 1.2px var(--ink);
+    }
+    .hero-lead {
+      font-size: 18px;
+      line-height: 1.7;
+      color: #3D413E;
+      max-width: 600px;
+      margin-bottom: 36px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .hero-specs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--line-strong);
+      border-left: 1px solid var(--line);
+      margin-top: 24px;
+    }
+    .spec {
+      padding: 20px 20px 18px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      min-width: 0;
+    }
+    .spec-value {
+      display: block;
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+    .spec-value span { color: var(--signal); }
+    .spec-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      line-height: 1.6;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--steel);
+    }
+    .hero-right {
+      position: relative;
+      min-height: 520px;
+      background: #B8B5AE;
+      overflow: hidden;
+    }
+    .hero-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.08);
+      transition: transform 0.6s ease;
+    }
+    .hero-right:hover .hero-image { transform: scale(1.01); }
+    .hero-image-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to top, rgba(23,25,24,0.55) 0%, rgba(23,25,24,0.0) 42%),
+        linear-gradient(to right, rgba(23,25,24,0.12), rgba(23,25,24,0));
+      pointer-events: none;
+    }
+    .hero-tag {
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      background: var(--paper);
+      border: 1px solid var(--line-strong);
+      padding: 10px 14px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      z-index: 2;
+    }
+    .hero-tag strong { color: var(--signal); font-weight: 500; }
+    .hero-caption {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 24px;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      color: #F3F1EC;
+    }
+    .hero-caption-main {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .hero-caption-sub {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(243,241,236,0.78);
+      line-height: 1.7;
+    }
+    .hero-coords {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      color: rgba(243,241,236,0.78);
+      text-align: right;
+      line-height: 1.8;
+      flex: 0 0 auto;
+    }
+
+    /* Section base */
+    .section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-header {
+      display: grid;
+      grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+      gap: 40px;
+      align-items: end;
+      margin-bottom: 36px;
+    }
+    .section-title {
+      font-size: clamp(2rem, 4.2vw, 3.5rem);
+      line-height: 0.96;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      max-width: 700px;
+    }
+    .section-desc {
+      font-size: 17px;
+      line-height: 1.75;
+      color: #3D413E;
+      max-width: 640px;
+      justify-self: end;
+    }
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--line-strong);
+      border-left: 1px solid var(--line-strong);
+    }
+    .service-card {
+      padding: 28px 28px 30px;
+      border-right: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
+      background: var(--paper);
+      min-width: 0;
+    }
+    .service-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      margin-bottom: 1.5rem;
+      gap: 16px;
+      margin-bottom: 40px;
     }
-    
-    .card-title {
-      flex: 1;
+    .service-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--signal);
+      letter-spacing: 0.06em;
     }
-    
-    .card-price {
-      text-align: right;
-      margin-left: 1rem;
-    }
-    
-    .card-progress {
-      margin: 1.5rem 0;
-    }
-    
-    .progress-bar {
-      height: 8px;
-      background: rgba(255,255,255,0.5);
-      border-radius: 4px;
-      overflow: hidden;
-      margin-top: 0.5rem;
-    }
-    
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #ff8a3d, #ff6b1a);
-      border-radius: 4px;
-      transition: width 0.5s ease;
-    }
-    
-    .card-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: auto;
-    }
-    
-    .strategy-info {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-    
-    .strategy-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
+    .service-icon {
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, #fff, #fff7f3);
-      box-shadow: 4px 4px 12px rgba(0,0,0,0.08);
+      color: var(--ink);
+      background: var(--white);
+      flex: 0 0 auto;
     }
-    
-    .strategy-text {
+    .service-card h3 {
+      font-size: 22px;
+      line-height: 1.15;
+      font-weight: 600;
+      margin-bottom: 14px;
+      letter-spacing: -0.01em;
+    }
+    .service-card p {
+      color: #454947;
+      line-height: 1.75;
+      font-size: 15px;
+      max-width: 34ch;
+    }
+    .service-meta {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--steel);
+    }
+
+    /* Properties */
+    .section-properties { background: var(--paper-2); }
+    .properties-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+    .filters {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--steel);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: var(--radius);
+      transition: all .18s ease;
+    }
+    .filter-btn:hover { border-color: var(--line-strong); color: var(--ink); }
+    .filter-btn.active {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+    .properties-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--line-strong);
+      border-left: 1px solid var(--line-strong);
+    }
+    .property-card {
+      border-right: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
+      background: var(--white);
+      min-width: 0;
       display: flex;
       flex-direction: column;
     }
+    .property-media {
+      position: relative;
+      aspect-ratio: 4 / 3.6;
+      overflow: hidden;
+      background: #A8A7A2;
+      border-bottom: 1px solid var(--line-strong);
+    }
+    .property-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%);
+      transition: transform .45s ease, filter .45s ease;
+    }
+    .property-card:hover .property-media img {
+      transform: scale(1.02);
+      filter: grayscale(0%);
+    }
+    .property-ref {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 7px 9px;
+      background: rgba(243,241,236,0.96);
+      border: 1px solid rgba(23,25,24,0.25);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      z-index: 1;
+    }
+    .property-status {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      padding: 6px 8px;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      z-index: 1;
+    }
+    .property-status.signal { background: var(--signal); color: #fff; }
+    .property-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      flex: 1;
+    }
+    .property-type {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--steel);
+      margin-bottom: 8px;
+    }
+    .property-name {
+      font-size: 24px;
+      line-height: 1.1;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
+    }
+    .property-location {
+      font-size: 14px;
+      color: #505452;
+    }
+    .property-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      margin-top: auto;
+    }
+    .meta-item span {
+      display: block;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--steel);
+      margin-bottom: 5px;
+    }
+    .meta-item strong {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .property-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 20px;
+      border-top: 1px solid var(--line);
+      background: #F8F7F4;
+    }
+    .property-price {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .property-link {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      border-bottom: 1px solid var(--signal);
+      padding-bottom: 2px;
+    }
+    .property-link:hover { color: var(--signal); }
 
-    /* Imágenes de propiedades con placeholders mejorados */
-    .property-1::before {
-      background-image: linear-gradient(rgba(0,0,0,0.15), rgba(0,0,0,0.25)), 
-                        url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');
+    /* Process */
+    .process-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 0;
+      border: 1px solid var(--line-strong);
+      background: var(--white);
     }
-    
-    .property-2::before {
-      background-image: linear-gradient(rgba(0,0,0,0.15), rgba(0,0,0,0.25)), 
-                        url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');
+    .process-media {
+      position: relative;
+      min-height: 520px;
+      border-right: 1px solid var(--line-strong);
+      overflow: hidden;
+      background: #9E9D98;
     }
-    
-    .property-3::before {
-      background-image: linear-gradient(rgba(0,0,0,0.15), rgba(0,0,0,0.25)), 
-                        url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');
+    .process-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.05);
+      position: absolute;
+      inset: 0;
     }
-    
-    .property-4::before {
-      background-image: linear-gradient(rgba(0,0,0,0.15), rgba(0,0,0,0.25)), 
-                        url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');
+    .process-media-note {
+      position: absolute;
+      left: 20px;
+      bottom: 20px;
+      background: var(--paper);
+      border: 1px solid var(--line-strong);
+      padding: 14px 16px;
+      max-width: 280px;
+      z-index: 1;
     }
-
-    /* Imagen de equipo */
-    .team-member-img {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background-size: cover;
-      background-position: center;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    .process-media-note .label { display: block; margin-bottom: 8px; color: var(--ink); }
+    .process-media-note p { font-size: 14px; line-height: 1.7; color: #3E4240; }
+    .process-list { padding: 10px 0; }
+    .process-step {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: 20px;
+      padding: 28px 32px;
+      border-bottom: 1px solid var(--line);
+      align-items: start;
     }
-    
-    .team-member-1 {
-      background-image: url('https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80');
+    .process-step:last-child { border-bottom: 0; }
+    .step-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--signal);
+      letter-spacing: 0.06em;
+      padding-top: 4px;
     }
-    
-    .team-member-2 {
-      background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80');
+    .process-step h3 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
     }
-
-    /* Iconos de servicios */
-    .service-icon {
-      width: 60px;
-      height: 60px;
-      border-radius: 16px;
+    .process-step p {
+      font-size: 15px;
+      line-height: 1.75;
+      color: #454947;
+      max-width: 56ch;
+    }
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      border: 1px solid var(--line-strong);
+      background: var(--white);
+    }
+    .contact-info {
+      padding: 36px;
+      border-right: 1px solid var(--line-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .contact-lead {
+      font-size: 17px;
+      line-height: 1.75;
+      color: #3D413E;
+      max-width: 38ch;
+    }
+    .contact-block {
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+    .contact-block .label { display: block; margin-bottom: 10px; }
+    .contact-value {
+      font-size: 20px;
+      line-height: 1.4;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .contact-value a { border-bottom: 1px solid transparent; }
+    .contact-value a:hover { border-bottom-color: var(--signal); }
+    .contact-small {
+      margin-top: 8px;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--steel);
+    }
+    .contact-form-wrap {
+      padding: 36px;
+      background: var(--paper);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .field { display: flex; flex-direction: column; gap: 8px; }
+    .field.full { grid-column: span 2; }
+    .field label {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #3D413E;
+    }
+    .field input,
+    .field textarea,
+    .field select {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid #B9B7B1;
+      background: var(--white);
+      border-radius: var(--radius);
+      font-size: 15px;
+      line-height: 1.4;
+      outline: none;
+      transition: border-color .18s ease, box-shadow .18s ease;
+      min-width: 0;
+    }
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus {
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(196,84,28,0.08);
+    }
+    .field textarea { min-height: 140px; resize: vertical; }
+    .form-actions {
+      margin-top: 20px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      margin-bottom: 1rem;
-      background: linear-gradient(135deg, #fff, #fff7f3);
-      box-shadow: 6px 6px 12px rgba(0,0,0,0.08);
-      transition: transform 0.3s ease;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
     }
+    .form-note {
+      font-size: 12px;
+      line-height: 1.7;
+      color: var(--steel);
+      max-width: 340px;
+    }
+    .form-feedback {
+      margin-top: 14px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #2E5A3A;
+      min-height: 1.6em;
+    }
+    .form-feedback.error { color: #9A3A2A; }
 
-    .service-icon:hover {
-      transform: scale(1.05);
+    /* Footer */
+    .site-footer {
+      padding: 28px 0 40px;
+      background: var(--paper);
     }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 24px;
+      align-items: end;
+      padding-top: 24px;
+      border-top: 1px solid var(--line-strong);
+    }
+    .footer-brand {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 10px;
+    }
+    .footer-legal {
+      font-size: 13px;
+      line-height: 1.8;
+      color: var(--steel);
+      max-width: 720px;
+    }
+    .footer-meta {
+      text-align: right;
+      font-family: var(--mono);
+      font-size: 10px;
+      line-height: 1.9;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--steel);
+    }
+    .footer-meta a { color: var(--ink); border-bottom: 1px solid var(--line); }
+    .footer-meta a:hover { border-bottom-color: var(--signal); }
 
-    /* Hero con imagen de fondo */
-    .hero-section {
-      position: relative;
-      overflow: hidden;
-      border-radius: 24px;
-      margin-top: 2rem;
-      background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,248,240,0.95));
-      box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+    /* Mobile nav */
+    .mobile-nav {
+      display: none;
+      border-top: 1px solid var(--line);
+      background: var(--paper);
     }
-    
-    .hero-bg {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background-image: 
-        linear-gradient(135deg, rgba(255, 248, 240, 0.7), rgba(255, 241, 230, 0.8)),
-        url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1973&q=80');
-      background-size: cover;
-      background-position: center 35%;
-      z-index: -1;
-      opacity: 0.9;
+    .mobile-nav.open { display: block; }
+    .mobile-nav a {
+      display: block;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+      font-weight: 500;
     }
-    
-    .hero-content {
-      position: relative;
-      z-index: 1;
-      padding: 4rem 2rem;
+    .mobile-nav a:last-child { border-bottom: 0; }
+    .mobile-nav-inner { padding: 8px 0 16px; }
+
+    /* Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity .5s ease, transform .5s ease;
     }
-    
-    @media (min-width: 768px) {
-      .hero-content {
-        padding: 6rem 4rem;
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 1180px) {
+      .properties-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-title { font-size: clamp(2.8rem, 7vw, 4.8rem); }
+    }
+    @media (max-width: 980px) {
+      .main-nav, .header-cta { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .header-inner { grid-template-columns: auto 1fr; gap: 16px; }
+      .brand { border-right: 0; padding-right: 0; min-width: 0; }
+      .hero-grid { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left {
+        padding: 40px 0 28px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
       }
+      .hero-right { min-height: 58vw; }
+      .section-header { grid-template-columns: 1fr; gap: 18px; }
+      .section-desc { justify-self: start; }
+      .process-grid { grid-template-columns: 1fr; }
+      .process-media { min-height: 56vw; border-right: 0; border-bottom: 1px solid var(--line-strong); }
+      .contact-grid { grid-template-columns: 1fr; }
+      .contact-info { border-right: 0; border-bottom: 1px solid var(--line-strong); }
     }
-
-    /* Efecto de profundidad para las secciones */
-    .content-section {
-      position: relative;
-      z-index: 2;
+    @media (max-width: 720px) {
+      .wrap { width: min(calc(100% - 40px), var(--max)); }
+      .section { padding: 52px 0; }
+      .hero-specs { grid-template-columns: 1fr; }
+      .spec { padding: 16px 0; border-right: 0; }
+      .spec:last-child { border-bottom: 0; }
+      .services-grid { grid-template-columns: 1fr; }
+      .properties-grid { grid-template-columns: 1fr; }
+      .properties-head { flex-direction: column; align-items: flex-start; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: span 1; }
+      .contact-info, .contact-form-wrap { padding: 24px; }
+      .process-step { grid-template-columns: 52px minmax(0, 1fr); padding: 22px 20px; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .footer-meta { text-align: left; }
+      .hero-caption { flex-direction: column; align-items: flex-start; }
+      .hero-coords { text-align: left; }
     }
-
-    /* Animaciones suaves */
-    .fade-in {
-      animation: fadeIn 0.8s ease-in-out;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Mejoras de color en textos */
-    .text-accent {
-      color: var(--accent-dark);
-    }
-
-    .bg-accent-light {
-      background: linear-gradient(135deg, #fff7f3, #ffedd9);
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .reveal { opacity: 1; transform: none; }
     }
   </style>
 </head>
-<body class="antialiased text-slate-900 main-bg">
-
-  <!-- Container -->
-  <div class="max-w-7xl mx-auto px-6 lg:px-8 py-10 content-section">
-
-    <!-- NAVBAR -->
-    <header class="flex items-center justify-between py-4 fade-in">
-      <div class="flex items-center gap-4">
-        <div class="neo glass p-2 flex items-center gap-3">
-          <!-- logo -->
-          <div class="w-10 h-10 rounded-xl flex items-center justify-center bg-accent-light">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden>
-              <path d="M3 12l4-4 7 7 7-7 2 2-9 9L3 12z" fill="#ff8a3d"/>
-            </svg>
-          </div>
-          <div>
-            <div class="text-lg font-extrabold tracking-tight">Altus Capital</div>
-            <div class="text-xs text-slate-500">Inversión Inmobiliaria de Alto Nivel</div>
-          </div>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#inicio" aria-label="Altus Capital inicio">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div>
+          <span class="brand-name">Altus Capital</span>
+          <span class="brand-sub">Inversión inmobiliaria</span>
         </div>
-      </div>
+      </a>
 
-      <nav class="nav-links">
-        <a href="#servicios" class="hover:underline hover:text-accent transition-colors">Servicios</a>
-        <a href="#inversiones" class="hover:underline hover:text-accent transition-colors">Mejor inversión</a>
-        <a href="#equipo" class="hover:underline hover:text-accent transition-colors">Equipo</a>
-        <a href="#contacto" class="hover:underline hover:text-accent transition-colors">Contacto</a>
-        <a href="#contacto" class="whatsapp-badge" id="whats-top" aria-label="Contactar por WhatsApp">
-          <!-- whatsapp icon -->
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
-            <path d="M20.5 3.5L3.5 20.5" stroke="white" stroke-width="0"></path>
-            <path d="M12.004 2.003c-5.522 0-9.999 4.477-9.999 9.999 0 1.764.445 3.493 1.289 5.02L2 22l4.176-1.297c1.477.804 3.18 1.227 4.828 1.227 5.522 0 9.999-4.477 9.999-9.999 0-5.523-4.477-9.999-9.999-9.999z" fill="white"/>
-            <path d="M17.6 14.2c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.19.3-.75.97-.92 1.17-.17.19-.34.22-.63.07-1.62-.81-2.68-1.45-3.76-3.27-.28-.48.28-.45.81-1.49.09-.19.04-.35-.02-.49-.06-.13-.67-1.6-.92-2.21-.24-.58-.49-.5-.67-.51-.17-.01-.36-.01-.55-.01-.18 0-.47.07-.72.35-.25.27-.99 1.02-.99 2.48 0 1.46 1.02 2.88 1.16 3.08.14.19 2.01 3.06 4.87 4.29 2.85 1.23 2.85.82 3.36.77.51-.05 1.66-.67 1.9-1.32.24-.65.24-1.2.17-1.32-.07-.12-.27-.19-.57-.34z" fill="#1f2937"/>
-          </svg>
-          <span class="text-[13px]">Contactar</span>
-        </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#propiedades">Propiedades</a>
+        <a href="#proceso">Método</a>
+        <a href="#contacto">Contacto</a>
       </nav>
 
-      <!-- Mobile menu CTA -->
-      <div class="mobile-cta">
-        <a href="#contacto" class="whatsapp-badge" aria-label="Contactar por WhatsApp">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
-            <path d="M17.6 14.2..." fill="white"/>
-          </svg> 
-          Contactar
-        </a>
+      <div class="header-cta">
+        <span class="header-phone">+34 912 345 678</span>
+        <a class="btn btn-primary" href="#contacto">Solicitar dossier</a>
       </div>
-    </header>
 
-    <!-- HERO CON FONDO MEJORADO -->
-    <section id="hero" class="hero-section neo fade-in">
-      <div class="hero-bg"></div>
-      <div class="hero-content">
-        <div class="hero-grid">
-          <div class="space-y-6">
-            <h1 class="text-4xl md:text-5xl font-extrabold leading-tight" style="color:#2b2b2b;">
-              Altus Capital — <span style="color:var(--accent-dark)">Estrategias</span> de inversión inmobiliaria de alto nivel
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileNav">
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <div class="wrap mobile-nav-inner">
+        <a href="#servicios">Servicios</a>
+        <a href="#propiedades">Propiedades</a>
+        <a href="#proceso">Método</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </div>
+  </header>
+  <main id="inicio">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-left">
+          <div>
+            <p class="hero-kicker label">Madrid / España / Desde 2010</p>
+            <h1 class="hero-title">
+              Activos inmobiliarios.
+              <span class="outline">Criterio real.</span>
             </h1>
-            <p class="text-lg text-slate-600 max-w-xl">
-              Ayudamos a familias y capitales institucionales a invertir en activos premium con estrategias a medida y due diligence de primer nivel. Renta, revalorización y fiscalidad optimizada.
+            <p class="hero-lead">
+              Altus Capital identifica, adquiere y gestiona activos inmobiliarios con una lógica simple:
+              ubicación sólida, números claros y ejecución disciplinada. Menos promesa comercial, más estructura.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#propiedades">
+                Ver cartera
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6"/></svg>
+              </a>
+              <a class="btn" href="#proceso">Conocer el método</a>
+            </div>
+          </div>
+
+          <div class="hero-specs" aria-label="Indicadores clave">
+            <div class="spec">
+              <span class="spec-value">120<span>+</span></span>
+              <span class="spec-label">Operaciones cerradas</span>
+            </div>
+            <div class="spec">
+              <span class="spec-value">98<span>%</span></span>
+              <span class="spec-label">Clientes recurrentes / referidos</span>
+            </div>
+            <div class="spec">
+              <span class="spec-value">15</span>
+              <span class="spec-label">Años de operación en mercado</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right" aria-label="Imagen de activo inmobiliario">
+          <div class="hero-tag">Activo en foco / <strong>Madrid</strong></div>
+          <img class="hero-image" src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80" alt="Fachada de edificio de oficinas en entorno urbano" fetchpriority="high" decoding="async">
+          <div class="hero-image-overlay" aria-hidden="true"></div>
+          <div class="hero-caption">
+            <div>
+              <p class="hero-caption-main">Inversión, gestión y salida</p>
+              <p class="hero-caption-sub">Residencial / comercial / mixto</p>
+            </div>
+            <div class="hero-coords">
+              40.4168° N<br>
+              3.7038° W
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section" id="servicios">
+      <div class="wrap">
+        <div class="section-index">
+          <span class="label">01 / Servicios</span>
+          <span class="line" aria-hidden="true"></span>
+        </div>
+
+        <div class="section-header">
+          <h2 class="section-title">Estructura para cada etapa de la inversión.</h2>
+          <p class="section-desc">
+            Trabajamos con particulares y fondos que necesitan evaluar bien antes de mover capital.
+            Cada servicio está diseñado para reducir incertidumbre: análisis, ejecución y seguimiento con documentación clara.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div class="service-top">
+              <span class="service-num">01</span>
+              <div class="service-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" stroke="currentColor" stroke-width="1.5"/></svg>
+              </div>
+            </div>
+            <h3>Selección de activos</h3>
+            <p>Filtramos oportunidades por ubicación, estado, demanda y rentabilidad potencial. Solo avanzan las que sostienen los números.</p>
+            <div class="service-meta">Due diligence / mercado / riesgo</div>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-top">
+              <span class="service-num">02</span>
+              <div class="service-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 7h18M6 12h12M9 17h6" stroke="currentColor" stroke-width="1.5"/></svg>
+              </div>
+            </div>
+            <h3>Gestión y operación</h3>
+            <p>Administración integral del activo: mantenimiento, ocupación, costes y reporting. Control operativo sin ruido para el inversor.</p>
+            <div class="service-meta">Operación / reporting / mantenimiento</div>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-top">
+              <span class="service-num">03</span>
+              <div class="service-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M7 7h10v10M7 17 17 7" stroke="currentColor" stroke-width="1.5"/></svg>
+              </div>
+            </div>
+            <h3>Comercialización y salida</h3>
+            <p>Posicionamos el inmueble con material técnico y comercial serio. Buscamos cierre eficiente, no exposición vacía.</p>
+            <div class="service-meta">Venta / alquiler / posicionamiento</div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- Properties -->
+    <section class="section section-properties" id="propiedades">
+      <div class="wrap">
+        <div class="section-index">
+          <span class="label">02 / Cartera seleccionada</span>
+          <span class="line" aria-hidden="true"></span>
+        </div>
+
+        <div class="properties-head">
+          <div class="section-header" style="margin-bottom:0; flex:1;">
+            <h2 class="section-title">Activos con fundamento, no solo buena foto.</h2>
+            <p class="section-desc">
+              Una muestra de oportunidades en cartera. Cada ficha resume ubicación, superficie, estado y rango de precio para una primera evaluación rápida.
+            </p>
+          </div>
+        </div>
+
+        <div class="filters" aria-label="Filtrar propiedades" style="margin-bottom: 20px;">
+          <button class="filter-btn active" data-filter="all" type="button">Todos</button>
+          <button class="filter-btn" data-filter="venta" type="button">Venta</button>
+          <button class="filter-btn" data-filter="alquiler" type="button">Alquiler</button>
+        </div>
+
+        <div class="properties-grid" id="propertiesGrid">
+          <article class="property-card reveal" data-type="venta">
+            <div class="property-media">
+              <span class="property-ref">REF-AT-014</span>
+              <span class="property-status">Venta</span>
+              <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80" alt="Fachada de villa residencial contemporánea" loading="lazy" decoding="async">
+            </div>
+            <div class="property-body">
+              <div>
+                <p class="property-type">Residencial / Villa</p>
+                <h3 class="property-name">Villa Norte</h3>
+                <p class="property-location">Zona Norte, Madrid</p>
+              </div>
+              <div class="property-meta">
+                <div class="meta-item"><span>Superficie</span><strong>450 m²</strong></div>
+                <div class="meta-item"><span>Programa</span><strong>4 dorm.</strong></div>
+                <div class="meta-item"><span>Planta</span><strong>2 niveles</strong></div>
+              </div>
+            </div>
+            <div class="property-footer">
+              <span class="property-price">€1.250.000</span>
+              <button class="property-link" data-property="Villa Norte" type="button">Solicitar ficha</button>
+            </div>
+          </article>
+
+          <article class="property-card reveal" data-type="alquiler">
+            <div class="property-media">
+              <span class="property-ref">REF-AT-027</span>
+              <span class="property-status signal">Alquiler</span>
+              <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80" alt="Interior de oficina moderna con luz natural" loading="lazy" decoding="async">
+            </div>
+            <div class="property-body">
+              <div>
+                <p class="property-type">Comercial / Oficina</p>
+                <h3 class="property-name">Oficinas Centro</h3>
+                <p class="property-location">Distrito financiero</p>
+              </div>
+              <div class="property-meta">
+                <div class="meta-item"><span>Superficie</span><strong>320 m²</strong></div>
+                <div class="meta-item"><span>Plantas</span><strong>2</strong></div>
+                <div class="meta-item"><span>Estado</span><strong>Operativa</strong></div>
+              </div>
+            </div>
+            <div class="property-footer">
+              <span class="property-price">€4.500 / mes</span>
+              <button class="property-link" data-property="Oficinas Centro" type="button">Solicitar ficha</button>
+            </div>
+          </article>
+
+          <article class="property-card reveal" data-type="venta">
+            <div class="property-media">
+              <span class="property-ref">REF-AT-039</span>
+              <span class="property-status">Venta</span>
+              <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80" alt="Edificio corporativo de fachada acristalada" loading="lazy" decoding="async">
+            </div>
+            <div class="property-body">
+              <div>
+                <p class="property-type">Inversión / Edificio</p>
+                <h3 class="property-name">Torre Empresarial</h3>
+                <p class="property-location">Plaza Mayor</p>
+              </div>
+              <div class="property-meta">
+                <div class="meta-item"><span>Superficie</span><strong>2.800 m²</strong></div>
+                <div class="meta-item"><span>Plantas</span><strong>8</strong></div>
+                <div class="meta-item"><span>Uso</span><strong>Mixto</strong></div>
+              </div>
+            </div>
+            <div class="property-footer">
+              <span class="property-price">€8.750.000</span>
+              <button class="property-link" data-property="Torre Empresarial" type="button">Solicitar ficha</button>
+            </div>
+          </article>
+
+          <article class="property-card reveal" data-type="alquiler">
+            <div class="property-media">
+              <span class="property-ref">REF-AT-052</span>
+              <span class="property-status signal">Alquiler</span>
+              <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80" alt="Interior de loft residencial amplio y luminoso" loading="lazy" decoding="async">
+            </div>
+            <div class="property-body">
+              <div>
+                <p class="property-type">Residencial / Loft</p>
+                <h3 class="property-name">Loft Palermo</h3>
+                <p class="property-location">Barrio Palermo</p>
+              </div>
+              <div class="property-meta">
+                <div class="meta-item"><span>Superficie</span><strong>180 m²</strong></div>
+                <div class="meta-item"><span>Programa</span><strong>2 dorm.</strong></div>
+                <div class="meta-item"><span>Estado</span><strong>Reformado</strong></div>
+              </div>
+            </div>
+            <div class="property-footer">
+              <span class="property-price">€2.800 / mes</span>
+              <button class="property-link" data-property="Loft Palermo" type="button">Solicitar ficha</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- Process / Method -->
+    <section class="section" id="proceso">
+      <div class="wrap">
+        <div class="section-index">
+          <span class="label">03 / Método</span>
+          <span class="line" aria-hidden="true"></span>
+        </div>
+
+        <div class="section-header">
+          <h2 class="section-title">Un proceso corto, verificable y sin teatro.</h2>
+          <p class="section-desc">
+            La inversión inmobiliaria se vuelve sólida cuando cada paso deja rastro: qué se revisó, qué se descartó y por qué una operación entra en cartera.
+          </p>
+        </div>
+
+        <div class="process-grid reveal">
+          <div class="process-media">
+            <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1400&q=80" alt="Interior de espacio de trabajo sobrio y luminoso" loading="lazy" decoding="async">
+            <div class="process-media-note">
+              <span class="label">Criterio de trabajo</span>
+              <p>Documentación clara, supuestos realistas y decisiones trazables en cada operación.</p>
+            </div>
+          </div>
+
+          <div class="process-list">
+            <div class="process-step">
+              <div class="step-num">01</div>
+              <div>
+                <h3>Definición del objetivo</h3>
+                <p>Aterrizamos presupuesto, horizonte, tolerancia al riesgo y tipo de activo. Sin eso, cualquier recomendación es ruido.</p>
+              </div>
+            </div>
+            <div class="process-step">
+              <div class="step-num">02</div>
+              <div>
+                <h3>Análisis y filtrado</h3>
+                <p>Revisamos ubicación, comparables, estado físico, costes y escenario de salida. Se descarta más de lo que se presenta.</p>
+              </div>
+            </div>
+            <div class="process-step">
+              <div class="step-num">03</div>
+              <div>
+                <h3>Ejecución</h3>
+                <p>Negociación, documentación y coordinación de cierre. Priorizamos seguridad jurídica y claridad en los términos.</p>
+              </div>
+            </div>
+            <div class="process-step">
+              <div class="step-num">04</div>
+              <div>
+                <h3>Seguimiento</h3>
+                <p>Después de la operación, medimos ocupación, costes y rendimiento. La gestión también forma parte del retorno.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contacto">
+      <div class="wrap">
+        <div class="section-index">
+          <span class="label">04 / Contacto</span>
+          <span class="line" aria-hidden="true"></span>
+        </div>
+
+        <div class="section-header">
+          <h2 class="section-title">Hablemos de un activo concreto.</h2>
+          <p class="section-desc">
+            Si buscas comprar, vender o evaluar una oportunidad, envíanos el contexto. Respondemos con una primera lectura útil, no con un discurso genérico.
+          </p>
+        </div>
+
+        <div class="contact-grid reveal">
+          <div class="contact-info">
+            <p class="contact-lead">
+              Oficina en Madrid. Atención a inversores privados, patrimoniales y empresas.
             </p>
 
-            <div class="flex items-center gap-4">
-              <a href="#contacto" class="btn-primary inline-flex items-center gap-3" id="cta-hero">
-                <!-- whatsapp icon small -->
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden><path d="M20.5 3.5L3.5 20.5" stroke="white" stroke-width="0"></path><path d="M12.004 2.003c-5.522 0-9.999 4.477-9.999 9.999 0 1.764.445 3.493 1.289 5.02L2 22l4.176-1.297c1.477.804 3.18 1.227 4.828 1.227 5.522 0 9.999-4.477 9.999-9.999 0-5.523-4.477-9.999-9.999-9.999z" fill="white"/></svg>
-                Contactar por WhatsApp
-              </a>
-              <a href="#inversiones" class="text-sm text-slate-700 hover:text-accent hover:underline transition-colors">Ver mejores inversiones →</a>
+            <div class="contact-block">
+              <span class="label">Teléfono</span>
+              <div class="contact-value"><a href="tel:+34912345678">+34 912 345 678</a></div>
+              <p class="contact-small">Lunes a viernes, 9:00–18:00 CET</p>
             </div>
 
-            <div class="stats-container">
-              <div class="glass neo p-4 flex items-center gap-3">
-                <div class="text-sm text-slate-600">Retorno objetivo</div>
-                <div class="text-2xl font-bold text-accent">9.6% anual</div>
-              </div>
-              <div class="glass neo p-4 flex items-center gap-3">
-                <div class="text-sm text-slate-600">Activos en cartera</div>
-                <div class="text-2xl font-bold text-accent">24</div>
-              </div>
+            <div class="contact-block">
+              <span class="label">Correo</span>
+              <div class="contact-value"><a href="mailto:contacto@altuscapital.es">contacto@altuscapital.es</a></div>
+              <p class="contact-small">Respuesta habitual en 24–48 h laborables.</p>
+            </div>
+
+            <div class="contact-block">
+              <span class="label">Oficina</span>
+              <div class="contact-value">Calle Serrano 45<br>28001 Madrid</div>
+              <p class="contact-small">Reuniones con cita previa.</p>
             </div>
           </div>
 
-          <!-- 3D card / scene -->
-          <div class="scene relative">
-            <!-- particles decorative SVG -->
-            <svg class="particles" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden>
-              <defs>
-                <linearGradient id="g1" x1="0" x2="1">
-                  <stop offset="0" stop-color="#fff2ec" stop-opacity="0.8" />
-                  <stop offset="1" stop-color="#ffd7b8" stop-opacity="0.6" />
-                </linearGradient>
-              </defs>
-              <circle cx="50" cy="80" r="18" fill="#fff7f3" />
-              <circle cx="520" cy="40" r="28" fill="#ffedd9" />
-              <circle cx="420" cy="280" r="20" fill="#fff7f3" />
-              <g transform="translate(60,150) rotate(-12)">
-                <ellipse rx="110" ry="24" fill="url(#g1)" opacity="0.9"></ellipse>
-              </g>
-            </svg>
-
-            <!-- TARJETA 3D CORREGIDA -->
-            <div id="card" class="card-3d floaty neo glass" role="img" aria-label="Representación 3D de inversión">
-              <div class="card-layer bg"></div>
-
-              <div class="card-layer mid">
-                <div class="card-content">
-                  <div class="card-header">
-                    <div class="card-title">
-                      <div class="text-sm uppercase tracking-wider text-slate-800 font-semibold">Portfolio Premium</div>
-                      <div class="text-2xl font-bold mt-1" style="color:#2b2b2b">Residencial Prime</div>
-                      <div class="text-sm text-slate-600 mt-2">Ubicación: Paseo Central, Ciudad</div>
-                    </div>
-                    <div class="card-price">
-                      <div class="text-xs text-slate-500 font-medium">Valoración</div>
-                      <div class="text-2xl font-extrabold mt-1 text-accent">$ 3.2M</div>
-                    </div>
-                  </div>
-
-                  <div class="card-progress">
-                    <div class="flex justify-between items-center">
-                      <div class="text-sm font-medium text-slate-700">Progreso de inversión</div>
-                      <div class="text-sm font-semibold text-accent">62%</div>
-                    </div>
-                    <div class="progress-bar">
-                      <div class="progress-fill" style="width:62%"></div>
-                    </div>
-                  </div>
-
-                  <div class="card-footer">
-                    <div class="text-sm text-slate-600 font-medium">Rendimiento estimado</div>
-                    <div class="text-sm font-bold text-accent">+7.3% anual</div>
-                  </div>
+          <div class="contact-form-wrap">
+            <form id="contactForm" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="name">Nombre</label>
+                  <input id="name" name="name" type="text" autocomplete="name" required placeholder="Nombre y apellido">
+                </div>
+                <div class="field">
+                  <label for="email">Email</label>
+                  <input id="email" name="email" type="email" autocomplete="email" required placeholder="nombre@empresa.com">
+                </div>
+                <div class="field">
+                  <label for="phone">Teléfono</label>
+                  <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+34 ...">
+                </div>
+                <div class="field">
+                  <label for="interest">Interés</label>
+                  <select id="interest" name="interest">
+                    <option value="Evaluar una inversión">Evaluar una inversión</option>
+                    <option value="Comprar un activo">Comprar un activo</option>
+                    <option value="Vender un activo">Vender un activo</option>
+                    <option value="Gestión de activos">Gestión de activos</option>
+                  </select>
+                </div>
+                <div class="field full">
+                  <label for="message">Mensaje</label>
+                  <textarea id="message" name="message" required placeholder="Ubicación, tipo de activo, presupuesto aproximado o contexto de la operación."></textarea>
                 </div>
               </div>
 
-              <div class="card-layer front">
-                <div class="w-full flex items-center justify-between">
-                  <div class="strategy-info">
-                    <div class="strategy-icon">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden><path d="M3 12l4-4 7 7 7-7 2 2-9 9L3 12z" fill="#ff8a3d"/></svg>
-                    </div>
-                    <div class="strategy-text">
-                      <div class="text-xs text-slate-600">Estrategia</div>
-                      <div class="text-sm font-semibold">Value-add & short-term</div>
-                    </div>
-                  </div>
-
-                  <div>
-                    <button class="btn-primary text-sm px-4 py-2" onclick="location.href='#inversiones'">Ver oferta</button>
-                  </div>
-                </div>
+              <div class="form-actions">
+                <p class="form-note">Al enviar, se abre tu cliente de correo con el mensaje preparado. No se almacenan datos en esta web.</p>
+                <button class="btn btn-primary" type="submit">Enviar consulta</button>
               </div>
-            </div>
-
-            <!-- hint small text -->
-            <div class="text-xs text-slate-500 text-center mt-3">Interactúa moviendo el cursor sobre la tarjeta</div>
+              <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+            </form>
           </div>
         </div>
       </div>
     </section>
+  </main>
 
-    <!-- SERVICES -->
-    <section id="servicios" class="section-spacing glass-section glass neo p-8 fade-in">
-      <div class="max-w-4xl mx-auto text-center">
-        <h2 class="text-2xl font-bold">Nuestros servicios</h2>
-        <p class="text-slate-600 mt-2">Soluciones integrales: sourcing, financiación, gestión patrimonial y salida optimizada.</p>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-brand">Altus Capital</p>
+        <p class="footer-legal">
+          © <span id="year"></span> Altus Capital. La información de esta web es orientativa y no constituye asesoramiento financiero, legal ni fiscal.
+          Las operaciones están sujetas a análisis individual y documentación aplicable.
+        </p>
       </div>
-
-      <div class="mt-8 services-grid">
-        <div class="p-5 neo glass prop-card">
-          <div class="service-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden>
-              <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke="#ff8a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <div class="flex items-center justify-between">
-            <div>
-              <div class="text-sm text-slate-600">Due Diligence</div>
-              <div class="text-lg font-semibold">Análisis exhaustivo</div>
-            </div>
-          </div>
-          <p class="text-sm text-slate-500 mt-3">Evaluación legal, técnica y financiera para minimizar riesgos.</p>
-        </div>
-
-        <div class="p-5 neo glass prop-card">
-          <div class="service-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden>
-              <path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="#ff8a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <div class="flex items-center justify-between">
-            <div>
-              <div class="text-sm text-slate-600">Estructuración</div>
-              <div class="text-lg font-semibold">Financiamiento y fiscal</div>
-            </div>
-          </div>
-          <p class="text-sm text-slate-500 mt-3">Optimización para beneficios netos y retorno a inversionistas.</p>
-        </div>
-
-        <div class="p-5 neo glass prop-card">
-          <div class="service-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden>
-              <path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" stroke="#ff8a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke="#ff8a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <div class="flex items-center justify-between">
-            <div>
-              <div class="text-sm text-slate-600">Gestión</div>
-              <div class="text-lg font-semibold">Operativa y Asset Mgmt</div>
-            </div>
-          </div>
-          <p class="text-sm text-slate-500 mt-3">Maximizamos ingresos y mejoramos el valor del activo.</p>
-        </div>
+      <div class="footer-meta">
+        <p>Madrid, España</p>
+        <p><a href="mailto:contacto@altuscapital.es">contacto@altuscapital.es</a></p>
       </div>
-    </section>
-
-    <!-- MEJOR INVERSION (4 items) -->
-    <section id="inversiones" class="section-spacing fade-in">
-      <div class="flex items-center justify-between">
-        <div>
-          <h3 class="text-2xl font-bold">Mejor inversión</h3>
-          <p class="text-slate-600">Cuatro oportunidades destacadas seleccionadas por nuestro equipo.</p>
-        </div>
-        <div class="hidden md:flex items-center gap-3">
-          <span class="text-sm text-slate-500">Filtrar:</span>
-          <select id="filter" class="glass neo p-2 text-sm">
-            <option value="all">Todas</option>
-            <option value="residencial">Residencial</option>
-            <option value="comercial">Comercial</option>
-            <option value="mixto">Mixto</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="mt-6 properties-grid">
-        <!-- property card template repeated -->
-        <article class="neo glass p-4 prop-card" data-type="residencial" tabindex="0" aria-label="Inmueble A">
-          <div class="property-image property-1">
-            <div class="property-image-content">
-              <div class="text-sm text-white font-medium">Paseo Central</div>
-              <div class="text-xl font-bold text-white">$ 3.2M</div>
-            </div>
-          </div>
-          <div class="property-details">
-            <h4 class="font-semibold">Residencia Prime — Paseo Central</h4>
-            <p class="text-sm text-slate-500">3 recámaras · 2 baños · 260 m²</p>
-          </div>
-          <div class="property-actions">
-            <button class="btn-primary text-sm" onclick="openProperty(1)">Más</button>
-            <div class="text-sm text-slate-600">ROI estimado: <span class="font-semibold text-accent">7.3%</span></div>
-          </div>
-        </article>
-
-        <article class="neo glass p-4 prop-card" data-type="comercial" tabindex="0" aria-label="Inmueble B">
-          <div class="property-image property-2">
-            <div class="property-image-content">
-              <div class="text-sm text-white font-medium">Distrito Financiero</div>
-              <div class="text-xl font-bold text-white">$ 5.8M</div>
-            </div>
-          </div>
-          <div class="property-details">
-            <h4 class="font-semibold">Oficina Prime — Distrito Financiero</h4>
-            <p class="text-sm text-slate-500">Formato flexible · 1,200 m²</p>
-          </div>
-          <div class="property-actions">
-            <button class="btn-primary text-sm" onclick="openProperty(2)">Más</button>
-            <div class="text-sm text-slate-600">ROI estimado: <span class="font-semibold text-accent">8.9%</span></div>
-          </div>
-        </article>
-
-        <article class="neo glass p-4 prop-card" data-type="mixto" tabindex="0" aria-label="Inmueble C">
-          <div class="property-image property-3">
-            <div class="property-image-content">
-              <div class="text-sm text-white font-medium">Malecón Nuevo</div>
-              <div class="text-xl font-bold text-white">$ 2.4M</div>
-            </div>
-          </div>
-          <div class="property-details">
-            <h4 class="font-semibold">Proyecto Mixto — Malecón</h4>
-            <p class="text-sm text-slate-500">Locales + 24 departamentos</p>
-          </div>
-          <div class="property-actions">
-            <button class="btn-primary text-sm" onclick="openProperty(3)">Más</button>
-            <div class="text-sm text-slate-600">ROI estimado: <span class="font-semibold text-accent">10.1%</span></div>
-          </div>
-        </article>
-
-        <article class="neo glass p-4 prop-card" data-type="residencial" tabindex="0" aria-label="Inmueble D">
-          <div class="property-image property-4">
-            <div class="property-image-content">
-              <div class="text-sm text-white font-medium">Colinas del Sol</div>
-              <div class="text-xl font-bold text-white">$ 1.9M</div>
-            </div>
-          </div>
-          <div class="property-details">
-            <h4 class="font-semibold">Villa de Lujo — Colinas</h4>
-            <p class="text-sm text-slate-500">4 recámaras · 4 baños · 480 m²</p>
-          </div>
-          <div class="property-actions">
-            <button class="btn-primary text-sm" onclick="openProperty(4)">Más</button>
-            <div class="text-sm text-slate-600">ROI estimado: <span class="font-semibold text-accent">6.8%</span></div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- TEAM & TESTIMONIOS -->
-    <section id="equipo" class="section-spacing glass neo p-8 fade-in">
-      <div class="team-grid">
-        <div>
-          <h3 class="text-xl font-bold">Nuestro equipo</h3>
-          <p class="text-slate-600 mt-2">Profesionales con experiencia en inversión, finanzas y desarrollo.</p>
-
-          <ul class="mt-4 space-y-4">
-            <li class="flex items-start gap-4">
-              <div class="team-member-img team-member-1"></div>
-              <div>
-                <div class="font-semibold">Ana Montenegro</div>
-                <div class="text-sm text-slate-500">Directora de inversiones</div>
-                <p class="text-sm text-slate-600 mt-1">15+ años en gestión de activos inmobiliarios</p>
-              </div>
-            </li>
-            <li class="flex items-start gap-4">
-              <div class="team-member-img team-member-2"></div>
-              <div>
-                <div class="font-semibold">Javier Ruiz</div>
-                <div class="text-sm text-slate-500">Asset Management</div>
-                <p class="text-sm text-slate-600 mt-1">Especialista en optimización de carteras</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="text-lg font-semibold">Testimonios</h4>
-          <div class="mt-4 space-y-4">
-            <blockquote class="p-4 glass neo rounded-lg italic text-slate-700">
-              "Altus transformó nuestra cartera. Profesionalismo, visión y resultados." 
-              <footer class="mt-2 text-sm font-semibold text-slate-600">— Familia G.</footer>
-            </blockquote>
-            <blockquote class="p-4 glass neo rounded-lg italic text-slate-700">
-              "La diligencia fue impecable. Recomendados."
-              <footer class="mt-2 text-sm font-semibold text-slate-600">— Fondo XY.</footer>
-            </blockquote>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section id="faq" class="section-spacing p-8 neo glass fade-in">
-      <h3 class="text-xl font-bold">Preguntas frecuentes</h3>
-      <div class="mt-4 space-y-3">
-        <details class="p-3 glass neo rounded-md">
-          <summary class="font-semibold cursor-pointer">¿Cuál es el ticket mínimo?</summary>
-          <div class="mt-2 text-sm text-slate-600">Depende de la estrategia: typical mente $250k - $1M para proyectos prime.</div>
-        </details>
-        <details class="p-3 glass neo rounded-md">
-          <summary class="font-semibold cursor-pointer">¿Ofrecen reporting periódicos?</summary>
-          <div class="mt-2 text-sm text-slate-600">Sí, reportes trimestrales y seguimiento mensual según acuerdo.</div>
-        </details>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contacto" class="section-spacing glass neo p-8 fade-in">
-      <div class="contact-grid">
-        <div>
-          <h3 class="text-2xl font-bold">Contacto y asesoramiento</h3>
-          <p class="text-slate-600 mt-2">Agenda una llamada o escríbenos por WhatsApp para recibir asesoría personalizada.</p>
-
-          <div class="mt-6 flex items-center gap-4">
-            <a id="whatsapp-link" class="whatsapp-badge" href="https://wa.me/5215512345678?text=Hola%20Altus%20Capital%2C%20quiero%20informaci%C3%B3n%20sobre%20inversiones" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden><path d="M17.6 14.2..." fill="white"/></svg>
-              Contactar por WhatsApp
-            </a>
-
-            <a class="text-sm text-slate-700 hover:text-accent hover:underline transition-colors" href="mailto:contacto@altuscapital.example">contacto@altuscapital.example</a>
-          </div>
-
-          <div class="mt-6 text-sm text-slate-600">
-            Tel: +52 1 55 1234 5678<br>
-            Oficina: Paseo Central 123, Ciudad
-          </div>
-        </div>
-
-        <form id="contact-form" class="space-y-3 p-4 glass neo" onsubmit="submitContact(event)" aria-label="Formulario de contacto">
-          <label class="block">
-            <span class="text-sm text-slate-600">Nombre</span>
-            <input required name="name" class="mt-1 w-full rounded-md p-3 border border-transparent focus:border-transparent focus:ring-0" placeholder="Tu nombre"/>
-          </label>
-
-          <label class="block">
-            <span class="text-sm text-slate-600">Email</span>
-            <input required type="email" name="email" class="mt-1 w-full rounded-md p-3 border border-transparent" placeholder="ejemplo@correo.com"/>
-          </label>
-
-          <label class="block">
-            <span class="text-sm text-slate-600">Mensaje</span>
-            <textarea required name="message" rows="4" class="mt-1 w-full rounded-md p-3 border border-transparent" placeholder="Cuéntanos sobre tu interés de inversión"></textarea>
-          </label>
-
-          <div class="flex items-center justify-between">
-            <button type="submit" class="btn-primary">Enviar consulta</button>
-            <div id="contact-status" class="text-sm text-slate-600"></div>
-          </div>
-        </form>
-      </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="mt-12 py-6 text-sm text-slate-600">
-      <div class="flex items-center justify-between">
-        <div>© <span id="year">2024</span> Altus Capital. Todos los derechos reservados.</div>
-        <div class="flex items-center gap-4">
-          <a href="#" class="hover:underline hover:text-accent transition-colors">Aviso de privacidad</a>
-          <a href="#" class="hover:underline hover:text-accent transition-colors">Términos</a>
-        </div>
-      </div>
-    </footer>
-  </div>
-
-  <!-- JS -->
+    </div>
+  </footer>
   <script>
-    // Set current year
-    document.getElementById('year').textContent = new Date().getFullYear();
+    // Mobile menu
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileNav = document.getElementById('mobileNav');
 
-    // 3D card interaction
-    const card = document.getElementById('card');
-    if (card) {
-      card.addEventListener('mousemove', (e) => {
-        const { left, top, width, height } = card.getBoundingClientRect();
-        const x = (e.clientX - left) / width - 0.5;
-        const y = (e.clientY - top) / height - 0.5;
-        card.style.transform = `rotateX(${-y * 12}deg) rotateY(${x * 12}deg) translateZ(10px)`;
+    if (menuToggle && mobileNav) {
+      menuToggle.addEventListener('click', () => {
+        const open = mobileNav.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = '';
-      });
-    }
 
-    // Property filter
-    const filter = document.getElementById('filter');
-    if (filter) {
-      filter.addEventListener('change', (e) => {
-        const type = e.target.value;
-        document.querySelectorAll('.prop-card').forEach(card => {
-          if (type === 'all' || card.dataset.type === type) {
-            card.style.display = 'block';
-          } else {
-            card.style.display = 'none';
-          }
+      mobileNav.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileNav.classList.remove('open');
+          menuToggle.setAttribute('aria-expanded', 'false');
         });
       });
     }
 
-    // Form submission
-    function submitContact(e) {
-      e.preventDefault();
-      const status = document.getElementById('contact-status');
-      status.textContent = 'Enviando...';
-      setTimeout(() => {
-        status.textContent = 'Mensaje enviado. Te contactaremos pronto.';
-        e.target.reset();
-      }, 1000);
-    }
+    // Property filters
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const propertyCards = document.querySelectorAll('.property-card[data-type]');
 
-    // Property modal (simplified)
-    function openProperty(id) {
-      alert('Propiedad ' + id + ' - Más información disponible próximamente.');
-    }
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
 
-    // Añadir animaciones de entrada
-    document.addEventListener('DOMContentLoaded', function() {
-      const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-      };
-
-      const observer = new IntersectionObserver(function(entries) {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
-          }
+        propertyCards.forEach((card) => {
+          const match = filter === 'all' || card.dataset.type === filter;
+          card.style.display = match ? '' : 'none';
         });
-      }, observerOptions);
-
-      // Observar elementos con clase fade-in
-      document.querySelectorAll('.fade-in').forEach(el => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(20px)';
-        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-        observer.observe(el);
       });
     });
+
+    // Property CTA -> prefill contact form
+    const propertyLinks = document.querySelectorAll('.property-link[data-property]');
+    const interestSelect = document.getElementById('interest');
+    const messageField = document.getElementById('message');
+
+    propertyLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        const property = link.dataset.property || '';
+        if (interestSelect) interestSelect.value = 'Comprar un activo';
+        if (messageField) {
+          messageField.value = `Hola, me interesa recibir la ficha de ${property}.`;
+          messageField.focus();
+        }
+        document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // Contact form (mailto)
+    const form = document.getElementById('contactForm');
+    const feedback = document.getElementById('formFeedback');
+
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        feedback.textContent = '';
+        feedback.className = 'form-feedback';
+
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const interest = document.getElementById('interest').value;
+        const message = document.getElementById('message').value.trim();
+
+        if (!name || !email || !message) {
+          feedback.textContent = 'Completa nombre, email y mensaje para continuar.';
+          feedback.classList.add('error');
+          return;
+        }
+
+        const subject = encodeURIComponent(`Consulta web: ${interest}`);
+        const body = encodeURIComponent(
+`Nombre: ${name}
+Email: ${email}
+Teléfono: ${phone || 'No indicado'}
+Interés: ${interest}
+
+Mensaje:
+${message}`
+        );
+
+        window.location.href = `mailto:contacto@altuscapital.es?subject=${subject}&body=${body}`;
+        feedback.textContent = 'Se abrió tu cliente de correo con el mensaje preparado.';
+        form.reset();
+      });
+    }
+
+    // Reveal on scroll (subtle)
+    const revealItems = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach((item) => observer.observe(item));
+    } else {
+      revealItems.forEach((item) => item.classList.add('visible'));
+    }
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
